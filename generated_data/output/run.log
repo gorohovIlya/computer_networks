@@ -1,0 +1,38 @@
+== 1. Сеть и контейнер MySQL
+Ожидание готовности MySQL — готов
+mysql: [Warning] Using a password on the command line interface can be insecure.
+== 2. Создание БД, таблицы и пользователя (schema.sql)
+mysql: [Warning] Using a password on the command line interface can be insecure.
+mysql: [Warning] Using a password on the command line interface can be insecure.
+Grants for test@%
+GRANT USAGE ON *.* TO `test`@`%`
+GRANT ALL PRIVILEGES ON `test`.`movies` TO `test`@`%`
+mysql: [Warning] Using a password on the command line interface can be insecure.
+Field	Type	Null	Key	Default	Extra
+id	int unsigned	NO	PRI	NULL	auto_increment
+title	varchar(100)	NO		NULL	
+year	smallint unsigned	NO	MUL	NULL	
+genre	varchar(30)	NO	MUL	NULL	
+rating	decimal(3,1)	NO		NULL	
+created_at	timestamp	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+== 3. Вставка 10 000 строк через PDO (insert.php)
+mysql: [Warning] Using a password on the command line interface can be insecure.
+Подключение: mysql:host=loadtest-mysql;dbname=test;charset=utf8mb4 (пользователь test)
+Вставлено строк: 10000
+Всего строк в таблице movies: 10000
+Время вставки: 0.738 сек
+Скорость: 13553 строк/сек
+== 4. Проверка числа записей
+mysql: [Warning] Using a password on the command line interface can be insecure.
+rows_in_table
+10000
+id	title	year	genre	rating	created_at
+1	Тихий рыцарь 484	2014	фантастика	6.2	2026-12-12 14:37:18
+2	Железный перевал 520	1967	драма	2.7	2026-12-12 14:37:18
+3	Красный остров 688	2003	триллер	9.6	2026-12-12 14:37:18
+4	Бесконечный перевал 94	2000	фантастика	8.0	2026-12-12 14:37:18
+5	Северный сигнал 643	1972	ужасы	2.0	2026-12-12 14:37:18
+
+real	0m2,297s
+user	0m0,259s
+sys	0m0,155s

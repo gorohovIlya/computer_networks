@@ -1,0 +1,10 @@
+Grants for test@%
+GRANT USAGE ON *.* TO `test`@`%`
+GRANT ALL PRIVILEGES ON `test`.`movies` TO `test`@`%`
+Field	Type	Null	Key	Default	Extra
+id	int unsigned	NO	PRI	NULL	auto_increment
+title	varchar(100)	NO		NULL	
+year	smallint unsigned	NO	MUL	NULL	
+genre	varchar(30)	NO	MUL	NULL	
+rating	decimal(3,1)	NO		NULL	
+created_at	timestamp	NO		CURRENT_TIMESTAMP	DEFAULT_GENERATED
